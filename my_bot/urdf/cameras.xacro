@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="camera_sensor" params="name topic">
+    <gazebo reference="${name}_link">
+      <sensor name="${name}" type="camera">
+        <topic>${topic}</topic>
+        <gz_frame_id>${name}_link</gz_frame_id>
+        <update_rate>15</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.2</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.05</near>
+            <far>30</far>
+          </clip>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <link name="front_camera_link">
+    <visual>
+      <geometry><box size="0.02 0.05 0.03"/></geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="front_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_camera_link"/>
+    <origin xyz="0.15 0 0.06"/>
+  </joint>
+  <xacro:camera_sensor name="front_camera" topic="camera/front/image_raw"/>
+
+  <link name="chase_camera_link"/>
+  <joint name="chase_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chase_camera_link"/>
+    <origin xyz="-0.6 0 0.4" rpy="0 0.45 0"/>
+  </joint>
+  <xacro:camera_sensor name="chase_camera" topic="camera/chase/image_raw"/>
+
+</robot>
