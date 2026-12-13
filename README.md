@@ -2,10 +2,9 @@
 
 從零開始建立的 ROS 2 移動機器人專案：在 Gazebo 模擬一台裝有 LiDAR、IMU 與三台攝影機的雙輪差速車，並以 React 打造網頁操控台，透過 rosbridge 即時顯示多視角影像與感測資料，並可直接在網頁上遙控。最終目標是同一套軟體可直接部署到樹莓派實體車。
 
-> 📸 示範畫面（請放入自己的截圖）
->
-> ![網頁操控台](docs/web_console.png)
-> ![RViz 中的 LiDAR 掃描](docs/rviz_lidar.png)
+>![📸 示範畫面](docs/example.png)
+
+>![網頁操控台遙控示範](docs/demo.gif)
 
 ## 功能
 
